@@ -1,9 +1,7 @@
 name: eShopOnWeb B&T
-
 #Triggers (uncomment line below to use it)
 on: [push, workflow_dispatch]
 # workflow_dispatch
-
 #Environment variables https://docs.github.com/en/actions/learn-github-actions/environment-variables
 env:
   RESOURCE-GROUP: RG-CloudSec-FIAP
@@ -11,7 +9,6 @@ env:
   TEMPLATE-FILE: .azure/bicep/webapp.bicep
   SUBSCRIPTION-ID: e788df9b-c8c6-43e5-8a01-037e2c5bba4d
   WEBAPP-NAME: eshoponweb563157
-
 jobs:
   #Build, test and publish .net web project in repository
   buildandtest:
@@ -34,14 +31,14 @@ jobs:
       run: dotnet publish ./src/Web/Web.csproj -c Release -o ${{env.DOTNET_ROOT}}/myapp
     # upload the published website code artifacts
     - name: Upload artifact for deployment job
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: .net-app
         path: ${{env.DOTNET_ROOT}}/myapp
         
     # upload the bicep template as artifacts for next job
     - name: Upload artifact for deployment job
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: bicep-template
         path: ${{ env.TEMPLATE-FILE }}
@@ -90,4 +87,3 @@ jobs:
       with:
         app-name: ${{ env.WEBAPP-NAME  }}
         package: .net-app
-   
